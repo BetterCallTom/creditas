@@ -5,8 +5,9 @@ on:
     branches:
     - main
     paths-ignore:
-    - k8s/**
+    - k8s/overlays/dev/kustomization.yml
     - gitops/**
+  workflow_dispatch:
 
 concurrency:
   group: ci
