@@ -57,7 +57,7 @@ spec:
                   🚨 {{ .CommonLabels.alertname }}
                 message: |
                   {{- range .Alerts }}
-                  **Alerta**: {{ .Annotations.descricao }}
+                  **Alerta**: {{ with .Annotations.descricao }}{{ . }}{{ else }}{{ .Annotations.description }}{{ end }}
                   {{- end }}
                   {{ "" }}
                   *Mensagem gerada automaticamente pelo Alertmanager*

@@ -14,7 +14,7 @@ patches:
 - patch: |-
     - op: replace
       path: /spec/replicas
-      value: 1
+      value: 4
   target:
     group: argoproj.io
     kind: Rollout
