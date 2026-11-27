@@ -3,6 +3,8 @@ kind: PodMonitor
 metadata:
   name: creditas-apps
 spec:
+  podTargetLabels:
+  - stage
   selector:
     matchExpressions:
     - key: app

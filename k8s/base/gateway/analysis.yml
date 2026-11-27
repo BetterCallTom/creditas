@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: gateway-error-rate
+  namespace: creditas
+spec:
+  args:
+  - name: namespace
+  metrics:
+  - name: error-rate
+    initialDelay: 60s
+    interval: 30s
+    failureLimit: 2
+    successCondition: len(result) == 0 || isNaN(result[0]) || result[0] < 0.05
+    provider:
+      prometheus:
+        address: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local:9090
+        query: |
+          (sum(rate(http_requests_total{namespace="{{args.namespace}}",service="gateway",stage="early-release",status=~"5.."}[1m])) or vector(0))
+          /
+          sum(rate(http_requests_total{namespace="{{args.namespace}}",service="gateway",stage="early-release"}[1m]))
