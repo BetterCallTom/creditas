@@ -11,6 +11,7 @@ resources:
 - consulta-service/consulta-service.yml
 - notification-worker/notification-worker.yml
 - gateway/gateway.yml
+- gateway/analysis.yml
 - observability/podmonitor.yml
 - hpa/autoscale.yml
 configMapGenerator:
