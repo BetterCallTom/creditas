@@ -53,7 +53,7 @@ spec:
             name: creditas-config
         env:
         - name: AUTH_SERVICE_URL
-          value: http://auth-inexistente:8080
+          value: http://auth-service:8080
         - name: SCORE_SERVICE_URL
           value: http://score-service:8080
         - name: CONSULTA_SERVICE_URL
