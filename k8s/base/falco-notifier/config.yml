@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: falco-notifier
+  namespace: creditas
+  labels:
+    app: falco-notifier
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: falco-notifier
+  template:
+    metadata:
+      labels:
+        app: falco-notifier
+    spec:
+      containers:
+      - name: falco-notifier
+        image: localhost/creditas/falco-notifier:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+        env:
+        - name: DISCORD_WEBHOOKURL
+          valueFrom:
+            secretKeyRef:
+              name: falco-notifier-discord
+              key: DISCORD_WEBHOOKURL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 64Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        livenessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: falco-notifier
+  namespace: creditas
+spec:
+  selector:
+    app: falco-notifier
+  ports:
+  - port: 8080
+    targetPort: 8080

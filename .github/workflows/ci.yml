@@ -42,6 +42,7 @@ jobs:
         - gateway
         - notification-worker
         - score-service
+        - falco-notifier
     steps:
     - uses: actions/checkout@v7
     - run: |
